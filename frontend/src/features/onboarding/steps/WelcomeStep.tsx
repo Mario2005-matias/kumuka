@@ -27,7 +27,7 @@ export function WelcomeStep({ onNext }: WelcomeStepProps) {
           {t('welcome.description')}
         </p>
       </div>
-      <Button className="w-full sm:w-auto" onClick={onNext} size="lg" type="button">
+      <Button className="w-full sm:w-auto p-6" onClick={onNext} size="lg" type="button">
         {t('welcome.start')}
       </Button>
     </section>

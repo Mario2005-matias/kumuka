@@ -23,7 +23,7 @@ export default function OnboardingCompletePage() {
             aria-hidden="true"
             className="mx-auto flex size-16 items-center justify-center rounded-full bg-primary/10 text-3xl"
           >
-            🎉
+            
           </div>
           <div className="space-y-2">
             <h1 className="text-3xl font-bold">
