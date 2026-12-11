@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { useQuery } from '@tanstack/react-query';
 import { env } from '@/config/env';
 import { api } from '@/lib/api/client';
@@ -19,3 +20,16 @@ export function useAchievements(userId: string) {
     },
   });
 }
+=======
+import { useQuery } from '@tanstack/react-query';
+import { getData } from '@/lib/api/client';
+import type { Achievement } from '@/types/achievement';
+
+export function useAchievements(userId: string) {
+  return useQuery({
+    queryKey: ['achievements', userId],
+    enabled: Boolean(userId),
+    queryFn: () => getData<Achievement[]>('/me/achievements'),
+  });
+}
+>>>>>>> feat/fase-1-aprendizagem

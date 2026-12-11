@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { ArrowRight, BookOpen, Clock3 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -124,3 +125,69 @@ export function LearningCatalog({
     </div>
   );
 }
+=======
+import { BookOpen, Clock3 } from 'lucide-react';
+import { MediaCard, MediaCardAction } from '@/components/shared/MediaCard';
+import { EmptyState } from '@/components/shared/EmptyState';
+import { ErrorState } from '@/components/shared/ErrorState';
+import { LoadingState } from '@/components/shared/LoadingState';
+import { ROUTES } from '@/lib/constants/routes';
+import type { Guide } from '@/types/guide';
+import type { QuickLearning } from '@/types/quick-learning';
+import { useTranslation } from 'react-i18next';
+
+type LearningItem = QuickLearning | Guide;
+export type ResourceCategory = 'aprendizados' | 'guias';
+
+interface LearningCatalogProps {
+  category: ResourceCategory;
+  items: LearningItem[] | undefined;
+  isLoading: boolean;
+  isError: boolean;
+}
+
+function detailPath(category: ResourceCategory, slug: string): string {
+  return category === 'aprendizados'
+    ? ROUTES.learn.quickLearning(slug)
+    : ROUTES.learn.guide(slug);
+}
+
+export function LearningCatalog({ category, items, isLoading, isError }: LearningCatalogProps) {
+  const { t } = useTranslation('learning');
+  if (isLoading) return <LoadingState />;
+  if (isError) return <ErrorState />;
+  if (!items?.length) {
+    return (
+      <EmptyState
+        description={t('catalog.emptyDescription')}
+        icon={BookOpen}
+        title={t('catalog.emptyTitle')}
+      />
+    );
+  }
+
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      {items.map((item) => (
+        <MediaCard
+          category={item.categoria}
+          description={item.descricao}
+          descriptionLines={3}
+          key={item.id}
+          title={item.titulo}
+          to={detailPath(category, item.slug)}
+          visual="banner"
+        >
+          {'duracao' in item && (
+            <p className="flex items-center gap-2 text-xs text-muted-foreground">
+              <Clock3 aria-hidden="true" className="size-4" />
+              {t('catalog.duration', { count: item.duracao })}
+            </p>
+          )}
+          <MediaCardAction>{t('catalog.details')}</MediaCardAction>
+        </MediaCard>
+      ))}
+    </div>
+  );
+}
+>>>>>>> feat/fase-1-aprendizagem

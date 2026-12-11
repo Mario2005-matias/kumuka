@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -232,3 +233,343 @@
     transform: scaleY(1);
   }
 }
+=======
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-glow: var(--primary-glow);
+  --color-highlight: var(--highlight);
+  --color-on-brand: var(--on-brand);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+/*
+ * KUMUKA brand palette
+ *   Azul profundo     #123B72  identidade, logótipo e navegação  → primary
+ *   Amarelo dourado   #F5BE35  destaques, oportunidades, acções  → highlight
+ *   Branco            #FFFFFF  fundo principal                   → background (claro)
+ *   Branco frio       #F2F6FA  fundos secundários e cartões      → surface / muted
+ *   Azul muito escuro #0A1A2F  textos e fundos escuros           → foreground / background (escuro)
+ */
+:root,
+.light {
+  color-scheme: light;
+  --background: #ffffff;
+  --surface-1: #f2f6fa;
+  --surface-2: hsl(210 44% 93%);
+  --surface-3: hsl(212 38% 88%);
+  --foreground: #0a1a2f;
+  --subtle-foreground: hsl(214 20% 42%);
+  --card: #ffffff;
+  --card-foreground: #0a1a2f;
+  --popover: #ffffff;
+  --popover-foreground: #0a1a2f;
+  --primary: #123b72;
+  --primary-foreground: #ffffff;
+  --primary-soft: hsl(214 60% 94%);
+  --primary-glow: hsl(214 73% 36%);
+  --highlight: #f5be35;
+  --highlight-foreground: #0a1a2f;
+  --secondary: #f2f6fa;
+  --secondary-foreground: #123b72;
+  --muted: #f2f6fa;
+  --muted-foreground: hsl(214 22% 36%);
+  --accent: hsl(214 60% 94%);
+  --accent-foreground: #123b72;
+  --destructive: hsl(0 72% 45%);
+  --destructive-foreground: #ffffff;
+  --success: hsl(152 65% 30%);
+  --success-foreground: #ffffff;
+  --warning: hsl(38 92% 38%);
+  --warning-foreground: #0a1a2f;
+  --info: hsl(205 80% 38%);
+  --info-foreground: #ffffff;
+  --border: hsl(212 36% 89%);
+  --border-strong: hsl(212 30% 78%);
+  --input: hsl(212 36% 86%);
+  --ring: #123b72;
+  --radius: 1rem;
+  /* The brand gradient is always deep blue, so text on it is always white. */
+  --gradient-brand: linear-gradient(135deg, #1a4c8f 0%, #123b72 55%, #0a1a2f 100%);
+  --on-brand: #ffffff;
+  --gradient-brand-text: linear-gradient(135deg, #123b72 0%, #2f6fbf 100%);
+  --gradient-brand-soft: linear-gradient(135deg, hsl(214 60% 94%) 0%, hsl(43 90% 93%) 100%);
+  --gradient-surface: linear-gradient(180deg, #ffffff 0%, #f2f6fa 100%);
+  --gradient-glow: radial-gradient(circle at 50% 0%, hsl(214 73% 26% / 0.06) 0%, transparent 70%);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0a1a2f;
+  --surface-1: hsl(214 60% 13%);
+  --surface-2: hsl(214 55% 16%);
+  --surface-3: hsl(214 50% 20%);
+  --foreground: #f2f6fa;
+  --subtle-foreground: hsl(212 22% 62%);
+  --card: hsl(214 62% 12%);
+  --card-foreground: #f2f6fa;
+  --popover: hsl(214 62% 12%);
+  --popover-foreground: #f2f6fa;
+  /* #123B72 is too dark on the dark background, so dark mode uses a lighter tint of the same blue. */
+  --primary: hsl(214 70% 66%);
+  --primary-foreground: #0a1a2f;
+  --primary-soft: hsl(214 60% 20%);
+  --primary-glow: hsl(214 75% 72%);
+  --highlight: #f5be35;
+  --highlight-foreground: #0a1a2f;
+  --secondary: hsl(214 55% 16%);
+  --secondary-foreground: #f2f6fa;
+  --muted: hsl(214 55% 16%);
+  --muted-foreground: hsl(212 26% 72%);
+  --accent: hsl(214 55% 20%);
+  --accent-foreground: hsl(214 80% 84%);
+  --destructive: hsl(0 72% 60%);
+  --destructive-foreground: #0a1a2f;
+  --success: hsl(152 55% 48%);
+  --success-foreground: #0a1a2f;
+  --warning: #f5be35;
+  --warning-foreground: #0a1a2f;
+  --info: hsl(205 75% 60%);
+  --info-foreground: #0a1a2f;
+  --border: hsl(214 45% 21%);
+  --border-strong: hsl(214 40% 29%);
+  --input: hsl(214 50% 18%);
+  --ring: hsl(214 70% 66%);
+  --gradient-brand: linear-gradient(135deg, #2a63ad 0%, #1a4c8f 50%, #123b72 100%);
+  --on-brand: #ffffff;
+  --gradient-brand-text: linear-gradient(135deg, hsl(214 80% 75%) 0%, #f5be35 100%);
+  --gradient-brand-soft: linear-gradient(135deg, hsl(214 60% 18%) 0%, hsl(214 55% 13%) 100%);
+  --gradient-surface: linear-gradient(180deg, hsl(214 62% 12%) 0%, #0a1a2f 100%);
+  --gradient-glow: radial-gradient(circle at 50% 0%, hsl(214 70% 66% / 0.1) 0%, transparent 70%);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-color: var(--border-strong) var(--background);
+  }
+
+  body {
+    min-width: 320px;
+    background-color: var(--background);
+    background-image: var(--gradient-glow);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: var(--foreground);
+    font-family: 'Poppins', system-ui, sans-serif;
+    /* Long words, links or codes wrap instead of overflowing cards and columns. */
+    overflow-wrap: anywhere;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  pre,
+  code {
+    overflow-wrap: normal;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid var(--background);
+    border-radius: 999px;
+    background: var(--border-strong);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--surface-3);
+  }
+}
+
+@layer components {
+  /* Frosted glass over imagery (covers, banners). */
+  .glass {
+    /* Dark tint so white text stays readable over light and dark photos alike. */
+    background-color: rgb(10 26 47 / 0.42);
+    border: 1px solid rgb(255 255 255 / 0.22);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 8px 24px rgb(10 26 47 / 0.2);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    backdrop-filter: blur(16px) saturate(170%);
+  }
+
+  /* Frosted app surfaces (headers, sidebars, floating panels) that follow the theme. */
+  .glass-surface {
+    background-color: color-mix(in srgb, var(--card) 72%, transparent);
+    border-color: color-mix(in srgb, var(--border) 80%, transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+  }
+
+  /* Soft, layered elevation used by cards. */
+  .elevated {
+    box-shadow: 0 1px 2px rgb(10 26 47 / 0.04), 0 10px 30px -12px rgb(10 26 47 / 0.12);
+  }
+
+  .dark .elevated {
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 12px 32px -14px rgb(0 0 0 / 0.6);
+  }
+
+  .journey-step.is-active {
+    border-color: color-mix(in srgb, var(--primary) 58%, var(--border));
+    box-shadow: 0 0 28px color-mix(in srgb, var(--primary) 12%, transparent);
+  }
+
+  .journey-progress-fill {
+    transform: scaleY(0);
+  }
+}
+
+
+/* Motion: short, eased and purposeful. Everything below is switched off for reduced motion. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes header-enter {
+  from { opacity: 0; transform: translateY(-100%); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.page-enter,
+.animate-rise {
+  animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.header-enter {
+  animation: header-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Cards appear as they scroll into view (browsers with scroll-driven animations). */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+/* Native dialog: fade and lift in, blurred backdrop. */
+.modal {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), overlay 0.3s allow-discrete, display 0.3s allow-discrete;
+}
+
+.modal:not([open]) {
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+}
+
+@starting-style {
+  .modal[open] {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+.modal::backdrop {
+  background: rgb(10 26 47 / 0.45);
+  backdrop-filter: blur(6px);
+  transition: background-color 0.25s ease, overlay 0.3s allow-discrete, display 0.3s allow-discrete;
+}
+
+/* Accordions (<details>) open smoothly where the browser allows animating to auto height. */
+:root {
+  interpolate-size: allow-keywords;
+}
+
+details::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition: block-size 0.3s cubic-bezier(0.22, 1, 0.36, 1), content-visibility 0.3s allow-discrete;
+}
+
+details[open]::details-content {
+  block-size: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .journey-progress-fill {
+    transform: scaleY(1);
+  }
+
+  .reveal {
+    animation: none;
+  }
+}
+>>>>>>> feat/fase-1-aprendizagem
